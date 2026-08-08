@@ -39,76 +39,29 @@ The main objectives of this project are:
 
 ---
 
-## 🧠 Core Concept
+## 🧠 How It Works
 
-URetinex-Net is based on **Retinex theory**, which represents an image using two major components:
-
-
-          Low-Light Image
-                │
-                ▼
-     ┌─────────────────────┐
-     │ Initialization      │
-     │ Module              │
-     └──────────┬──────────┘
-                │
-       ┌────────┴────────┐
-       ▼                 ▼
- Reflectance (R)    Illumination (L)
-        │                 │
-        └────────┬────────┘
-                 ▼
-      ┌─────────────────────┐
-      │ Deep Unfolding      │
-      │ Optimization        │
-      │ Module              │
-      └──────────┬──────────┘
-                 │
-                 ▼
-      Illumination Adjustment
-                 │
-                 ▼
-          Enhanced Image
-
-##⚙️ Model Architecture
-1. Initialization Module
-
-The initialization module estimates the initial:
-
-Reflectance component
-Illumination component
-
-A fully convolutional network is used to generate initial estimates while attempting to preserve image statistics and minimize color distortion.
-
-2. Unfolding Optimization Module
-
-The unfolding optimization module is the core of the architecture.
-
-It iteratively refines the illumination and reflectance components through multiple optimization stages.
-
-The documented optimization process includes:
-
-P-subproblem
-Q-subproblem
-L-subproblem
-R-subproblem
-
-These stages progressively improve image lighting and clarity.
-
-3. Illumination Adjustment Module
-
-The illumination adjustment module controls the illumination level of the enhanced image.
-
-It allows the enhancement level/brightness to be adjusted according to the required output.
-
-4. Final Reconstruction
-
-The refined reflectance and illumination components are combined to generate the final enhanced image.
-
-The expected output provides:
-
-Improved visibility
-Better contrast
-Reduced noise
-Preserved details
-Improved color fidelity
+```text
+                 Low-Light Image
+                        │
+                        ▼
+              ┌───────────────────┐
+              │ Image Decomposition│
+              └─────────┬─────────┘
+                        │
+                 ┌──────┴──────┐
+                 ▼             ▼
+          Reflectance (R)  Illumination (L)
+                 │             │
+                 └──────┬──────┘
+                        ▼
+              ┌───────────────────┐
+              │ Deep Unfolding    │
+              │ Optimization      │
+              └─────────┬─────────┘
+                        │
+                        ▼
+              Illumination Adjustment
+                        │
+                        ▼
+                 Enhanced Image
