@@ -44,16 +44,16 @@ The main objectives of this project are:
 URetinex-Net is based on **Retinex theory**, which represents an image using two major components:
 
 
-  #        Low-Light Image
-  #              │
-  #              ▼
-  #   ┌─────────────────────┐
- #    │ Initialization      │
- #    │ Module              │
- #    └──────────┬──────────┘
- #               │
-#       ┌────────┴────────┐
-#       ▼                 ▼
+          Low-Light Image
+                │
+                ▼
+     ┌─────────────────────┐
+     │ Initialization      │
+     │ Module              │
+     └──────────┬──────────┘
+                │
+       ┌────────┴────────┐
+       ▼                 ▼
  Reflectance (R)    Illumination (L)
         │                 │
         └────────┬────────┘
